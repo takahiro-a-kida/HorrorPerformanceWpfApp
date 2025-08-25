@@ -18,6 +18,16 @@ public class User
         var today = DateTime.Now;
         var age = today.Year - BirthDay.Year;
 
+        // CPU負荷の高い処理を追加
+        double result = 0;
+        for (var i = 0; i < 1000000; i++)
+        {
+            for (var j = 0; j < 100; j++)
+            {
+                result += Math.Pow(Math.Sin(i), 2) * Math.Sqrt(j + 1);
+            }
+        }
+
         for (var i = 0; i < 100000; i++)
         {
             var temp = Math.Sqrt(i) * Math.Sin(i);
